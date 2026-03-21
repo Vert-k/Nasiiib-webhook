@@ -52,7 +52,7 @@ app.post('/api/topgg', async (req, res) => {
   const secret   = process.env.TOPGG_WEBHOOK_SECRET;
   const incoming = req.headers['authorization'];
 
-  if (secret && incoming !== secret) {
+  if (secret && secret.trim().length > 0 && incoming !== secret) {
     console.warn('[Webhook] Unauthorized request — wrong auth header');
     return res.status(401).json({ error: 'Unauthorized' });
   }
