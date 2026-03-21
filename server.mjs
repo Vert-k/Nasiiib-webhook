@@ -57,7 +57,8 @@ app.post('/api/topgg', async (req, res) => {
     return res.status(401).json({ error: 'Unauthorized' });
   }
 
-  const { user, type } = req.body;
+  const body = req.body;
+  const type = body.type;
 
   // Top.gg sends a test ping when you save the webhook URL — just acknowledge it
   if (type === 'test') {
@@ -65,12 +66,18 @@ app.post('/api/topgg', async (req, res) => {
     return res.status(200).json({ ok: true });
   }
 
-  if (!user) {
-    console.warn('[Webhook] Missing user in payload:', req.body);
+  // Support both payload formats:
+  // Old format: { user: "discordId", type: "upvote" }
+  // New format: { type: "vote.create", data: { user: { platform_id: "discordId" } } }
+  let userId;
+  if (body.data?.user?.platform_id) {
+    userId = String(body.data.user.platform_id);
+  } else if (body.user) {
+    userId = String(body.user);
+  } else {
+    console.warn('[Webhook] Missing user in payload:', body);
     return res.status(400).json({ error: 'Missing user' });
   }
-
-  const userId   = String(user);
   const lastVote = Date.now();
 
   try {
