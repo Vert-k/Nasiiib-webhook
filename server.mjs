@@ -13,7 +13,7 @@ if (!process.env.DATABASE_URL) {
 
 const pool = new Pool({ connectionString: process.env.DATABASE_URL });
 
-// Make sure the votes table exists
+// hubi table codayn ah in uu kuu samaysan yahay
 async function ensureTables() {
   const client = await pool.connect();
   try {
@@ -43,7 +43,7 @@ app.use(express.json());
 
 // ── Routes ────────────────────────────────────────────────────
 
-// UptimeRobot keep-alive ping
+// UptimeRobot keep alive ping
 app.get('/', (_req, res) => res.send('Nasiib webhook server is running!'));
 
 // Top.gg vote webhook
@@ -60,15 +60,14 @@ app.post('/api/topgg', async (req, res) => {
   const body = req.body;
   const type = body.type;
 
-  // Top.gg sends a test ping when you save the webhook URL — just acknowledge it
+  // Top.gg wuxuu kuu soo dirayaa test — aqbal
   if (type === 'test') {
     console.log('[Webhook] Test ping from Top.gg — OK');
     return res.status(200).json({ ok: true });
   }
 
-  // Support both payload formats:
-  // Old format: { user: "discordId", type: "upvote" }
-  // New format: { type: "vote.create", data: { user: { platform_id: "discordId" } } }
+  //payload
+  
   let userId;
   if (body.data?.user?.platform_id) {
     userId = String(body.data.user.platform_id);
