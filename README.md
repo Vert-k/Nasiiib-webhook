@@ -1,14 +1,13 @@
 # Top.gg Vote Webhook
 
-Receives Top.gg votes and saves them in PostgreSQL. Your Discord bot reads that database and rewards voters.
-
+wuxuu kuu helayaa codaynta top.gg wuxuuna ku save gareena PostgreSQL. discord botkaaga ayaa aqrisanaya PostgreSQL kadibna bixinaya rewardska.
 ```
 User votes on Top.gg → this server → PostgreSQL → your bot gives the reward
 ```
 
 The server does **not** give rewards by itself. You add a small piece of code to your bot (step 5). Your bot can be written in any language that can connect to PostgreSQL.
 
-## What you need
+## Maxaa u baahan tahay
 
 - A Discord bot that is listed and approved on [Top.gg](https://top.gg)
 - A PostgreSQL database
@@ -47,7 +46,7 @@ The server will not start without both. Never put them in your code or commit th
 
 A test does not save a vote or give a reward.
 
-## 5. Add the reward code to your bot
+## 5. ku dar codeka rewards bixinaya botkaaga
 
 Your bot must use the **same** `DATABASE_URL`. Example for Node.js (`npm install pg`):
 
